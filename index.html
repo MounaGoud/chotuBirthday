@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday💖</title>
+
+<!-- Restored original font system completely -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e1b4b,#3b0764);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:bgMove 25s linear infinite;
+    z-index:-2;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-100px,-100px);
+    }
+}
+
+/* Floating Hearts */
+
+.hearts span{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation:floatHearts linear forwards;
+    opacity:0.8;
+    z-index:-1;
+}
+
+@keyframes floatHearts{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Header */
+
+header{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.small-text{
+    letter-spacing:4px;
+    color:#f9a8d4;
+    margin-bottom:20px;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:5rem;
+    font-family:'Dancing Script',cursive;
+    text-shadow:0 0 20px rgba(255, 255, 255, 0.7);
+    animation:glowText 2s infinite alternate;
+}
+
+.glow{
+    color:#ff9ff3;
+}
+
+@keyframes glowText{
+    from{
+        text-shadow:0 0 10px #ffffff;
+    }
+    to{
+        text-shadow:0 0 30px #ff9ff3;
+    }
+}
+
+.subtitle{
+    margin-top:25px;
+    max-width:700px;
+    line-height:1.8;
+    font-size:1.2rem;
+    color:#beb426;
+    animation:fadeIn 3s ease;
+}
+
+.hero-btn{
+    margin-top:40px;
+    padding:18px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#a366f4,#c68113);
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:600;
+    box-shadow:0 0 25px rgba(190, 10, 10, 0.5);
+    animation:pulseBtn 2s infinite;
+}
+
+.hero-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(236,72,153,0.9);
+}
+
+@keyframes pulseBtn{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+
+/* Gallery */
+
+.gallery{
+    width:90%;
+    max-width:1000px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:35px;
+}
+
+.card{
+    background:rgba(12, 168, 48, 0.08);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+    backdrop-filter:blur(8px);
+    border:5px solid rgba(21, 10, 223, 0.15);
+    background-color: #b30824;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+}
+
+.card img{
+    width:100%;
+    height:300px; 
+    object-fit:cover;
+}
+
+.card p{
+    padding:20px;
+    text-align:center;
+    color:#e8dde3;
+}
+
+/* Music Tag Upgrade */
+.music-tag{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(255, 255, 255, 0.15);
+    padding:10px 20px;
+    border-radius:50px;
+    backdrop-filter:blur(10px);
+    z-index: 10000;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.music-tag:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.3);
+    color:#fbcfe8;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* --- SURPRISE POPUP STYLING --- */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    width: 90%;
+    max-width: 450px;
+    background: linear-gradient(135deg, #1e1b4b, #311042);
+    border: 3px solid #ff4d6d;
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255,77,109,0.5);
+    z-index: 20000;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.popup.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+.popup-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+.popup h3 {
+    font-size: 1.8rem;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+.popup p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #f3e8ff;
+}
+
+@media(max-width:700px){
+
+    h1{
+        font-size:3rem;
+    }
+
+    .love-note h2,
+    .contract-section h2{
+        font-size:2.3rem;
+    }
+
+}
+
+/* --- CAKE STYLING --- */
+.cake-section {
+    text-align: center;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cake-section h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    color: #f9a8d4;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 0 20px rgba(249,168,212,0.8);
+}
+
+.cake-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+}
+
+.cake-plate {
+    width: 270px;
+    height: 15px;
+    background: #e2e8f0;
+    border-radius: 50px;
+    position: absolute;
+    bottom: 10px;
+    left: -10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.cake-tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px 15px 5px 5px;
+}
+
+.tier-bottom {
+    width: 220px;
+    height: 90px;
+    background: #f472b6;
+    bottom: 25px;
+    box-shadow: inset 0 -15px 0 #db2777;
+}
+
+.tier-top {
+    width: 160px;
+    height: 75px;
+    background: #f43f5e;
+    bottom: 115px;
+    box-shadow: inset 0 -12px 0 #e11d48;
+}
+
+.frosting {
+    width: 100%;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 15px 15px 0 0;
+    position: absolute;
+    top: 0;
+}
+
+.candle {
+    width: 12px;
+    height: 45px;
+    background: linear-gradient(to right, #60a5fa, #3b82f6);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 190px;
+    border-radius: 3px;
+}
+
+.candle-wick {
+    width: 2px;
+    height: 8px;
+    background: #475569;
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.candle-flame {
+    width: 16px;
+    height: 24px;
+    background: radial-gradient(circle at bottom, #ffedd5, #f97316);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.6s infinite alternate;
+    box-shadow: 0 0 20px #f97316;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+}
+
+.candle.blown-out .candle-flame {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    pointer-events: none;
+}
+
+.smoke {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.candle.blown-out .smoke {
+    animation: puff 1.5s ease-out forwards;
+}
+
+@keyframes puff {
+    0% { opacity: 0; transform: translateX(-50%) translateY(0) scale(1); filter: blur(0px); }
+    20% { opacity: 0.7; transform: translateX(-40%) translateY(-10px) scale(1.5); filter: blur(1px); }
+    100% { opacity: 0; transform: translateX(-60%) translateY(-40px) scale(3); filter: blur(4px); }
+}
+
+.blow-btn {
+    margin-top: 30px;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #df7783, #8b5cf6);
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(236,72,153,0.4);
+    transition: 0.3s ease;
+}
+
+.blow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(139,92,246,0.6);
+}
+
+/* --- FAKE SWIGGY TRACKER STYLING --- */
+.delivery-section {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: rgba(67, 154, 160, 0.5);
+    border-radius: 25px;
+    padding: 30px;
+    border: 5px solid rgba(241, 233, 233, 0.15);
+    text-align: center;
+}
+.delivery-section h3 {
+    color: #fc8019;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+.track-btn {
+    background: #93b80e;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+.track-btn:hover { transform: scale(1.05); }
+.progress-bar-container {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    height: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+    display: none;
+}
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #fc8019;
+    transition: width 0.1s linear;
+}
+.status-msg {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #f9a8d4;
+    font-size: 1.1rem;
+}
+
+/* --- MYSTERY RIGGED GIFT BOXES STYLING --- */
+.gift-section {
+    text-align: center;
+    margin: 60px auto;
+    width: 90%;
+    max-width: 800px;
+}
+.gift-section h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: hsl(340, 69%, 54%);
+    margin-bottom: 30px;
+}
+.boxes-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.gift-box {
+    background: linear-gradient(135deg, #3b0764, #1e1b4b);
+    border: 2px dashed #0a9365;
+    border-radius: 20px;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.gift-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: #ac1047;
+    box-shadow: 0 15px 30px rgba(160, 174, 77, 0.511);
+}
+.gift-box .icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: wobble 2s infinite;
+}
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+.gift-box p {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- Floating Music Control Element -->
+<div class="music-tag" id="musicToggle">🎵 Play Bday Audio</div>
+<audio id="bdayAudio" src="./Birthday.mp3" loop></audio>
+
+
+<header>
+
+<div class="small-text">
+FOR MY FAVORITE INTERNET HUMAN 💌
+</div>
+
+<h1>
+Happy Birthday <span class="glow">Choooooottuuuuuuuuuu✨</span>
+</h1>
+
+<p class="subtitle">
+It started with Snapchat Quick Add 👻 and ended with nonstop Instagram nonsense 😭✨
+</p>
+
+<button class="hero-btn" id="surpriseBtn">
+Open Your Surprise🤩
+</button>
+
+</header>
+<section class="gallery">
+
+<div class="card">
+<img src="./green.jpg" alt="Special Online Bond">
+<p>POV : Na Name Rohith. NenU Oka Manchi Baludini🫠</p>
+</div>
+
+<div class="card">
+<img src="./jacket.jpg" alt="Dumb Laughs">
+<p>✨ Main character of my 2nd Insta Account notifications </p>
+</div>
+
+<div class="card">
+<img src="./white.jpg" alt="Main Character">
+<p>Face Koncham Itu Turning Echuko..amma😂</p>
+</div>
+
+</section>
+
+<!-- --- INTERACTIVE CAKE SECTION --- -->
+<section class="cake-section">
+    <h2>🎂 Chaloooo...It's Time for Virtual Cake Cutting Moment! 🙈🎂</h2>
+    <div class="cake-container">
+        <div class="cake-plate"></div>
+        <div class="cake-tier tier-bottom"></div>
+        <div class="cake-tier tier-top">
+            <div class="frosting"></div>
+        </div>
+        <div class="candle" id="birthdayCandle">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="smoke"></div>
+        </div>
+    </div>
+    <button class="blow-btn" id="blowBtn">Blow Out Candle 🕯️</button>
+</section>
+
+<!-- --- FAKE SWIGGY DELIVERY TRACKER --- -->
+<section class="delivery-section">
+    <h3>🛵 Swiggy Internet Special Delivery</h3>
+    <p>Since you are Far From me, transferring 1 Full Plate Hyderabadi Chicken Biryaniiiii via WiFi...</p>
+    <button class="track-btn" id="trackBtn">Track Surprise Delivery 📦</button>
+    <div class="progress-bar-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+</section>
+
+
+
+<!-- --- MYSTERY RIGGED GIFT BOXES --- -->
+<section class="gift-section">
+    <h2>🎁 Choose Your Ultimate Birthday Gift </h2>
+    <p>Pick wisely. You only get one choice! 😉</p>
+    <div class="boxes-grid">
+        <div class="gift-box" onclick="openGift(1)">
+            <div class="icon">📱</div>
+            <p>Gift Box A</p>
+        </div>
+        <div class="gift-box" onclick="openGift(2)">
+            <div class="icon">✈️</div>
+            <p>Gift Box B</p>
+        </div>
+        <div class="gift-box" onclick="openGift(3)">
+            <div class="icon">👑</div>
+            <p>Gift Box C</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+Made with 💖 + chaos + late night conversations 😭✨
+</footer>
+
+<!-- --- SURPRISE POPUP WINDOW --- -->
+<div class="popup" id="popup">
+<img src="./download.webp" alt="Surprise" class="popup-img">
+<h3>Surprise ledu Haha..😁</h3>
+<p>
+Surprise Lu kavalante Return Birthday chocolate Evvali😝
+<br><br>
+Now go enjoy your birthday🎆🎉
+</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+/* Floating Hearts */
+
+const heartContainer = document.querySelector('.hearts');
+
+setInterval(()=>{
+
+    const heart = document.createElement('span');
+
+    const hearts = ['💖','🍫','🎆','🍜','💗','🍕','🎂','🌸','✨','🍾','🍨','🍩','👻','🙈','😤','🫠'];
+
+    heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random()*100 + 'vw';
+
+    heart.style.animationDuration = (Math.random()*4 + 5) + 's';
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+
+},400);
+
+/* Surprise Button Interaction */
+
+const btn = document.getElementById('surpriseBtn');
+
+btn.addEventListener('click',()=>{
+
+    confetti({
+        particleCount:350,
+        spread:150,
+        origin:{y:0.6},
+        colors:['#ec4899','#f9a8d4','#8b5cf6','#ffffff']
+    });
+
+    document.getElementById('popup').classList.add('show');
+
+    btn.innerHTML = 'Have Fun🤗';
+
+    setTimeout(()=>{
+        document.getElementById('popup').classList.remove('show');
+    },3500);
+
+});
+
+/* Double Click Surprise */
+
+window.addEventListener('dblclick',()=>{
+
+    confetti({
+        particleCount:500,
+        spread:180
+    });
+
+    alert('😭✨ okay but our friendship is actually elite');
+
+});
+
+/* --- INTERACTIVE CAKE SCRIPT --- */
+const blowBtn = document.getElementById('blowBtn');
+const candle = document.getElementById('birthdayCandle');
+
+blowBtn.addEventListener('click', () => {
+    if(!candle.classList.contains('blown-out')) {
+        candle.classList.add('blown-out');
+        blowBtn.innerHTML = '✨ HAPPY BIRTHDAY! 🥳';
+        
+        confetti({
+            particleCount: 300,
+            spread: 150,
+            origin: { y: 0.7 },
+            colors: ['#ff4d6d', '#ff85a1', '#a855f7', '#7c3aed', '#ffd200']
+        });
+    } else {
+        candle.classList.remove('blown-out');
+        blowBtn.innerHTML = 'Blow Out Candle 🕯️';
+    }
+});
+
+/* --- AUDIO TOGGLE INTERACTION --- */
+const musicToggle = document.getElementById('musicToggle');
+const audio = document.getElementById('bdayAudio');
+musicToggle.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play().catch(e => console.log("Audio setup fallback activated"));
+        musicToggle.innerHTML = '⏸️ Pause Bday Audio';
+    } else {
+        audio.pause();
+        musicToggle.innerHTML = '🎵 Play Bday Audio';
+    }
+});
+
+/* --- SWIGGY DELIVERY PRANK LOGIC --- */
+const trackBtn = document.getElementById('trackBtn');
+const progressContainer = document.getElementById('progressContainer');
+const progressBar = document.getElementById('progressBar');
+const statusMsg = document.getElementById('statusMsg');
+
+trackBtn.addEventListener('click', () => {
+    trackBtn.style.display = 'none';
+    progressContainer.style.display = 'block';
+    let width = 0;
+    
+    const messages = [
+        "Cooking extra masala Biryani... 🍛",
+        "Driver connecting to local 5G router... 📡",
+        "Flying through internet optical fiber cables... ⚡",
+        "Approaching your device's screen... 🗺️",
+        "ERROR 404: Biryani spilled inside the router! 😭❌"
+    ];
+    
+    let msgIndex = 0;
+    statusMsg.innerHTML = messages[0];
+
+    const interval = setInterval(() => {
+        if (width >= 100) {
+            clearInterval(interval);
+            statusMsg.innerHTML = "❌ DELIVERY FAILED: Mana Deal Brake Cheyyodu ga, anduke 😂 Now Go eat normal food.";
+        } else {
+            width += 2;
+            progressBar.style.width = width + '%';
+            
+            if(width > 20 && msgIndex == 0) { msgIndex=1; statusMsg.innerHTML = messages[1]; }
+            if(width > 50 && msgIndex == 1) { msgIndex=2; statusMsg.innerHTML = messages[2]; }
+            if(width > 75 && msgIndex == 2) { msgIndex=3; statusMsg.innerHTML = messages[3]; }
+            if(width > 96 && msgIndex == 3) { msgIndex=4; statusMsg.innerHTML = messages[4]; }
+        }
+    }, 150);
+});
+
+/* --- MYSTERY RIGGED GIFT BOXES LOGIC --- */
+function openGift(boxNumber) {
+    if(boxNumber === 1) {
+        alert("📱 iPhone 17 Pro Max Unlocked! \n\n...In your dreams! 😂 Moving on to next box please.");
+    } else if(boxNumber === 2) {
+        alert("✈️ All-Expenses Paid Luxury Flight ticket to jaipur! \n\nTransaction Failed: Insufficient balance in 'Mouna' bank account. 🥲💸");
+    } else if(boxNumber === 3) {
+        confetti({
+            particleCount: 150,
+            spread: 80
+        });
+        alert("👑 Grand Prize Won: Elite Internet Best Wishes, Infinite Daily Chaos & Real Lifetime Friendship! 💖✨ \n\nThis one is 100% valid and non-refundable!");
+    }
+}
+
+
+
+</script>
+
+</body>
+</html>
